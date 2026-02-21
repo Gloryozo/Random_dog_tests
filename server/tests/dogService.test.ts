@@ -29,10 +29,20 @@ describe('DogService.getRandomDogImage', () => {
     const result = await getRandomDogImage()
 
     // Verify the result
-    expect(result).toEqual({
-      imageUrl: 'https://images.dog.ceo/breeds/hound-afghan/n02088094_1003.jpg',
-      status: 'success'
+    expect(result.imageUrl).toBe(mockApiResponse.message)
+    expect(result.status).toBe('success')
+    expect(global.fetch).toHaveBeenCalledOnce()
+  })
+
+  test('should throw an error when API call fails', async () => {
+    // Mock fetch to return a failed response
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 500
     })
-    expect(global.fetch).toHaveBeenCalledTimes(1)
+
+    // Verify that the service throws an error
+    await expect(getRandomDogImage()).rejects.toThrow('Failed to fetch dog image: Dog API returned status 500')
+    expect(global.fetch).toHaveBeenCalledOnce()
   })
 })
