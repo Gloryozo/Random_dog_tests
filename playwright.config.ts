@@ -7,6 +7,9 @@ export default defineConfig({
     timeout: 5000,
   },
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: 'http://localhost:5173', 
+    trace: 'on-first-retry',
   },
+ 
+
 })
